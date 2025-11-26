@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    <title>DOM</title>
+</head>
+<body>
+    <div class="container">
+        <div class="domintro">
+    <h1>Document Object Model</h1>
+    <p>programming interface for web documents. It represents the structure of a web page
+       as a tree of objects that can be manipulated with JavaScript.</p>
+
+       </div>
+       <div class="domuse">
+        <h1>How to use the DOM</h1>
+    <p>You will need to place a script tag in the 
+        end of the body tag and the reason for Placing the external script file at the end of the body is a performance 
+        and reliability best practice. Here's why:</p>
+        <ul>
+            <li>Browser starts parsing HTML</li>
+            <li>Finds the script tag in head</li>
+            <li>Pauses HTML parsing to download and execute script</li>
+            <li>Script tries to access a class or an id that is put underneath the script tag => FAILS (element doesn't exist yet)</li>
+            <li>After script finishes, browser continues parsing body</li>
+        </ul>
+        </div>
+        <h1>JavaScript Events Demo</h1>
+    
+    <!-- Onchange Example -->
+    <div class="section">
+        <h2>1. onchange() - Dropdown</h2>
+        <select id="colorSelect" onchange="handleColorChange()">
+            <option value="">Select a color</option>
+            <option value="red">Red</option>
+            <option value="blue">Blue</option>
+            <option value="green">Green</option>
+        </select>
+        <p id="colorResult">Selected color will appear here</p>
+    </div>
+
+    <!-- Onclick Example -->
+    <div class="section">
+        <h2>2. onclick() - Button</h2>
+        <button onclick="handleClick()">Click Me!</button>
+        <p id="clickResult">Button clicks: 0</p>
+    </div>
+
+    <!-- Onmouseover & Onmouseout Example -->
+    <div class="section">
+        <h2>3. onmouseover() & onmouseout() - Hover Box</h2>
+        <div id="hoverBox" 
+             onmouseover="handleMouseOver()" 
+             onmouseout="handleMouseOut()">
+            Hover over me!
+        </div>
+    </div>
+
+    <!-- Onkeydown Example -->
+    <div class="section">
+        <h2>4. onkeydown() - Keyboard Input</h2>
+        <input type="text" id="keyInput" placeholder="Type something..." onkeydown="handleKeyDown(event)">
+        <p id="keyResult">Last key pressed: </p>
+    </div>
+
+    <!-- Onload Example -->
+    <div class="section">
+        <h2>5. onload() - Page Load</h2>
+        <p id="loadResult">Page loaded status will appear here</p>
+    </div>
+
+    <!-- Oninput Example -->
+    <div class="section">
+        <h2>6. oninput() - Real-time Input</h2>
+        <input type="text" id="liveInput" placeholder="Type here..." oninput="handleInput()">
+        <p id="inputResult">You typed: </p>
+    </div>
+
+    <!-- Ontoggle Example -->
+    <div class="section">
+        <h2>7. ontoggle() - Details Element</h2>
+        <details id="toggleDetails" ontoggle="handleToggle()">
+            <summary>Click to expand</summary>
+            <p>This content is hidden by default!</p>
+        </details>
+        <p id="toggleResult">Details status: closed</p>
+    </div>
+
+    <!-- Animation Events Example -->
+    <div class="section">
+        <h2>8. Animation Events</h2>
+        <button onclick="startAnimation()">Start Animation</button>
+        <div id="animatedBox" 
+             onanimationend="handleAnimationEnd()"
+             onanimationiteration="handleAnimationIteration()">
+            Animated Box
+        </div>
+        <p id="animationResult">Animation events will appear here</p>
+    </div>
+
+    <!-- Onafterprint Example -->
+    <div class="section">
+        <h2>9. onafterprint() - Print Event</h2>
+        <button onclick="window.print()">Print Page</button>
+        <p id="printResult">Print status will appear here</p>
+    </div>
+        </div>
+    
+
+       <script src="dom.js"></script>
+</body>
+</html>
